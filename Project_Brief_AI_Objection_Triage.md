@@ -66,7 +66,7 @@ flowchart LR
     class H,G human
 ```
 
-*Purple = AI, blue = automated, orange = person.*
+*Purple = AI, blue = automated, orange = person.* See both scenarios live in Make: [1 Triage](https://eu1.make.com/public/shared-scenario/0UJvWy3HtPR/1-triage) · [Objection outbox](https://eu1.make.com/public/shared-scenario/WzWq7Tr9Mxo/objection-outbox).
 
 - **AI** reads and classifies, and flags text that tries to instruct it. It never decides.
 - **Automation** runs checks, lookups and rules, drafts replies from templates and logs every case.

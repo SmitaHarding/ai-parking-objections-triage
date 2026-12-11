@@ -4,6 +4,8 @@ A Make automation that reads drivers' objections to parking charges (English and
 
 **Status:** built and measured on 40 synthetic cases. Every target met, including on 10 cases held back until the end.
 
+▶ **See it live in Make** (no account needed): [1 Triage](https://eu1.make.com/public/shared-scenario/0UJvWy3HtPR/1-triage) · [Objection outbox](https://eu1.make.com/public/shared-scenario/WzWq7Tr9Mxo/objection-outbox)
+
 ## Why
 
 Objections are high-volume and repetitive, and most are settled by a simple data lookup: was there a valid permit, was the parking paid? Agents spend their time reading, searching and typing instead of judging the hard cases. The goal is to cut that manual handling while keeping every decision explainable and approved by a person.
@@ -64,7 +66,7 @@ The prompt and rules were tuned on 30 cases and frozen before the 10 held-back c
 | [`prompts/extract_classify.md`](prompts/extract_classify.md) | The Claude prompt and output schema |
 | [`data/`](data/) | 40 synthetic objections, mock charges, permits and payments, expected answers |
 | [`results/`](results/) | Raw output of every measured run (`cases.csv`: 65 rows; `outbox.csv`: 24 rows) |
-| [`make/`](make/) | Make blueprints (personal connection details removed) and screenshots |
+| [`make/`](make/) | Live Make links, blueprints (personal connection details removed) and screenshots |
 | [`tools/score_run.py`](tools/score_run.py) | Scores a run against the expected answers; flags drift against a baseline run |
 | [`tools/check_docs.py`](tools/check_docs.py) | Checks that docs, prompt and data agree; skips the checks that need private working notes |
 
