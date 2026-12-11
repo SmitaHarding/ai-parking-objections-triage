@@ -1,0 +1,31 @@
+# Private working notes
+_working/
+
+# Local Claude instructions
+CLAUDE.md
+
+# macOS
+.DS_Store
+
+# Outdated Word version of the brief (the .md is the master)
+Project_Brief_AI_Objection_Triage.docx
+
+# Raw Make exports contain account details: only the cleaned copies in make/ are public
+*.blueprint.json
+!make/*.blueprint.json
+
+# Sheet downloads that land in the project root (test data lives in data/)
+/*.csv
+/*.xlsx
+
+# Secrets and local settings
+.env
+.claude/
+
+# Python, editors, Office temp files
+__pycache__/
+*.pyc
+.venv/
+.vscode/
+.idea/
+~$*

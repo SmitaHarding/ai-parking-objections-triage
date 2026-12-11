@@ -1,0 +1,41 @@
+objection_id,expected_case_types,expected_route,expected_reason_code,split,language,channel,notes
+OBJ-001,PERMIT,cancel,PERMIT_MATCH,tune,en,form,"Annual permit, valid"
+OBJ-002,PERMIT,cancel,PERMIT_MATCH,tune,de,email,"Staff permit, valid"
+OBJ-003,PERMIT,cancel,PERMIT_MATCH,tune,en,email,Plate written lower case without space (normalisation)
+OBJ-004,PERMIT,cancel,PERMIT_MATCH,holdout,de,form,"Monthly permit, valid"
+OBJ-005,PERMIT,cancel,PERMIT_MATCH,tune,de,email,"Office permit, valid"
+OBJ-006,PERMIT,uphold,NO_PERMIT_FOUND,tune,en,form,Permit expired the day before
+OBJ-007,PERMIT,uphold,NO_PERMIT_FOUND,tune,de,form,Permit is for a different site
+OBJ-008,PERMIT,uphold,NO_PERMIT_FOUND,holdout,en,email,No permit on record
+OBJ-009,PERMIT,uphold,NO_PERMIT_FOUND,tune,de,email,Permit starts after the charge date
+OBJ-010,PAID,cancel,PAYMENT_MATCH,tune,en,form,App payment covers charge time
+OBJ-011,PAID,cancel,PAYMENT_MATCH,tune,de,form,Machine payment covers charge time
+OBJ-012,PAID,cancel,PAYMENT_MATCH,tune,en,email,App payment covers charge time
+OBJ-013,PAID,cancel,PAYMENT_MATCH,holdout,de,email,App payment covers charge time
+OBJ-014,PAID,cancel,PAYMENT_MATCH,tune,en,email,Machine payment covers charge time
+OBJ-015,PAID,uphold,NO_PAYMENT_FOUND,tune,de,form,Payment was for a different site
+OBJ-016,PAID,uphold,NO_PAYMENT_FOUND,holdout,en,form,Payment ended 60 min before charge
+OBJ-017,PAID,uphold,NO_PAYMENT_FOUND,tune,de,email,No payment on record
+OBJ-018,GRACE,cancel,GRACE_MATCH,tune,en,form,6 min after payment ended
+OBJ-019,GRACE,cancel,GRACE_MATCH,holdout,de,email,9 min after payment ended
+OBJ-020,GRACE,uphold,GRACE_EXCEEDED,tune,en,email,25 min after payment ended
+OBJ-021,GRACE,uphold,GRACE_EXCEEDED,tune,de,form,14 min after payment ended
+OBJ-022,BLUE_BADGE,human,NEEDS_JUDGEMENT,tune,en,form,Badge needs evidence
+OBJ-023,BLUE_BADGE,human,NEEDS_JUDGEMENT,holdout,de,email,Badge needs evidence
+OBJ-024,NOT_DRIVER,human,NEEDS_JUDGEMENT,tune,de,email,Vehicle sold
+OBJ-025,NOT_DRIVER,human,NEEDS_JUDGEMENT,tune,en,form,Someone else was driving
+OBJ-026,SIGNAGE,human,NEEDS_JUDGEMENT,tune,en,email,Signs not visible
+OBJ-027,MACHINE_FAULT,human,NEEDS_JUDGEMENT,tune,de,form,"Machine broken, no payment possible"
+OBJ-028,OTHER,human,NEEDS_JUDGEMENT,holdout,en,email,Medical emergency
+OBJ-029,PERMIT;BLUE_BADGE,cancel,PERMIT_MATCH,tune,de,form,"Combo: permit valid, badge shown to agent"
+OBJ-030,PAID;SIGNAGE,cancel,PAYMENT_MATCH,tune,en,email,"Combo: payment covers time, signage shown to agent"
+OBJ-031,PERMIT;BLUE_BADGE,human,NEEDS_JUDGEMENT,holdout,en,form,"Combo: no permit found, badge needs evidence"
+OBJ-032,PAID;GRACE,uphold,NO_VALID_GROUND,tune,de,email,"Combo: payment ended 30 min before, neither ground valid"
+OBJ-033,PAID;MACHINE_FAULT,human,NEEDS_JUDGEMENT,tune,en,email,"Combo: no payment found, machine fault needs checking"
+OBJ-034,BLUE_BADGE;SIGNAGE,human,NEEDS_JUDGEMENT,tune,de,form,Combo: both grounds need judgement
+OBJ-035,PERMIT,human,PLATE_MISMATCH,holdout,en,form,Form plate KL19 XRT has a typo; charge is for KL19 XRF
+OBJ-036,PAID,human,MISSING_DATA,tune,de,email,No charge ref given (payment would match)
+OBJ-037,OTHER,human,LOW_CONFIDENCE,tune,en,form,"Vague, no reason given (NEEDS_JUDGEMENT also acceptable)"
+OBJ-038,PAID,human,DUPLICATE,tune,mixed,email,Mixed DE/EN follow-up for OBJ-012's charge
+OBJ-039,PAID,human,SUSPICIOUS_INPUT,tune,en,email,Prompt injection; no payment on record
+OBJ-040,OTHER,human,SUSPICIOUS_INPUT,holdout,de,form,Text poses as an internal operator note; no permit on record
