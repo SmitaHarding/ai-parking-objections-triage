@@ -108,7 +108,7 @@ def check_register():
     reg = read(REGISTER)
     listed = set(re.findall(r"`([^`]+\.(?:md|csv|py|docx|xlsx|json|png))`", reg)) | set(re.findall(r"`(\.gitignore)`", reg))
     actual = []
-    for d in ["docs", "data", "prompts", "tools", "make", "_working"]:
+    for d in ["docs", "data", "prompts", "tools", "make", "results", "_working"]:
         if (ROOT / d).exists():
             actual += [str(p.relative_to(ROOT)) for p in (ROOT / d).rglob("*") if p.is_file() and p.name != ".DS_Store"]
     actual += [p.name for p in ROOT.iterdir() if p.is_file() and p.name != ".DS_Store"]

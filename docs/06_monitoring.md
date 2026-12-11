@@ -23,7 +23,7 @@ flowchart LR
 
 **Steps in Make:** open **1 Triage**, add a filter between modules 1 and 5 (objection_id, *Matches pattern*, `^OBJ-0(01|02|06|10|18|22|29|36|37|39)$`), set module 5 `run_id` to `mon-N`, choose where to start → row 2, **Run once**. Close the editor **without saving**, so the public version stays as published. No agent pass is needed; ready drafts aren't measured in a round.
 
-**Score:** `python3 tools/score_run.py cases.csv --run mon-N --split run --baseline tune-1`
+**Score:** `python3 tools/score_run.py cases.csv --run mon-N --split run --baseline tune-1`. Round `mon-1` is in `results/cases.csv`.
 
 ## Flags
 

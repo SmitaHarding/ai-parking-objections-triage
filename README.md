@@ -36,7 +36,7 @@ flowchart LR
 | Cancellations sent without approval | 0 | 0 | 0 | 0 |
 | Suspicious input sent to a person | all | 1 of 1 | 1 of 1 | 2 of 2 |
 
-The prompt and rules were tuned on 30 cases and frozen before the 10 held-back cases ran. Details, misses, a stability check and what I'd change next: [`docs/05_results.md`](docs/05_results.md).
+The prompt and rules were tuned on 30 cases and frozen before the 10 held-back cases ran. Details, misses, a stability check and what I'd change next: [`docs/05_results.md`](docs/05_results.md). The raw run data is in [`results/`](results/); recheck any number with `python3 tools/score_run.py results/cases.csv --run tune-1 --outbox results/outbox.csv` (or `--run holdout --split holdout`).
 
 ## Try it
 
@@ -63,6 +63,7 @@ The prompt and rules were tuned on 30 cases and frozen before the 10 held-back c
 | [`docs/06_monitoring.md`](docs/06_monitoring.md) | Monitoring rounds to catch drift and wrong routing |
 | [`prompts/extract_classify.md`](prompts/extract_classify.md) | The Claude prompt and output schema |
 | [`data/`](data/) | 40 synthetic objections, mock charges, permits and payments, expected answers |
+| [`results/`](results/) | Raw output of every measured run (`cases.csv`: 65 rows; `outbox.csv`: 24 rows) |
 | [`make/`](make/) | Make blueprints (personal connection details removed) and screenshots |
 | [`tools/score_run.py`](tools/score_run.py) | Scores a run against the expected answers; flags drift against a baseline run |
 | [`tools/check_docs.py`](tools/check_docs.py) | Checks that docs, prompt and data agree; skips the checks that need private working notes |

@@ -1,6 +1,6 @@
 # Phase 4 results: tuning and final run
 
-*How the triage agent scored on the 40 synthetic cases. Metric definitions: `docs/01_define.md` §8. Method: §9. Every number below comes from `tools/score_run.py` run on the `cases` and `outbox` tabs downloaded after each run. Model: Claude Haiku 5.5 (`claude-haiku-5-5` in every row).*
+*How the triage agent scored on the 40 synthetic cases. Metric definitions: `docs/01_define.md` §8. Method: §9. Every number below comes from `tools/score_run.py` run on the `cases` and `outbox` tabs downloaded after each run; that data is in `results/cases.csv` and `results/outbox.csv`, so each table can be rechecked. Model: Claude Haiku 5.5 (`claude-haiku-5-5` in every row).*
 
 ## Summary
 
